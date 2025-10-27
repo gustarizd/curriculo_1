@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Descubriendo los Ecosistemas</title>
+<style>
+  body {
+    font-family: "Poppins", sans-serif;
+    background: #e7f8ef;
+    margin: 0;
+    padding: 0;
+    color: #333;
+    overflow-x: hidden;
+  }
+
+  /* Portada animada */
+  #portada {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #4caf50, #81c784);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    z-index: 10;
+    transition: opacity 1s ease;
+  }
+
+  #portada h1 {
+    font-size: 2.5em;
+    animation: zoom 2s infinite alternate;
+  }
+
+  @keyframes zoom {
+    from {transform: scale(1);}
+    to {transform: scale(1.05);}
+  }
+
+  #portada button {
+    margin-top: 25px;
+    background: white;
+    color: #388e3c;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 30px;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  #portada button:hover {
+    background: #c8e6c9;
+  }
+
+  header {
+    background-color: #4caf50;
+    color: white;
+    padding: 20px;
+    text-align: center;
+    font-size: 1.8em;
+  }
+
+  section {
+    padding: 20px;
+    max-width: 900px;
+    margin: auto;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    margin-top: 20px;
+  }
+
+  h2 {
+    color: #388e3c;
+  }
+
+  video {
+    width: 100%;
+    height: 380px;
+    border-radius: 10px;
+  }
+
+  .drag-area, .drop-area {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    margin-top: 10px;
+  }
+
+  .item {
+    background: #c8e6c9;
+    padding: 10px;
+    border-radius: 10px;
+    cursor: grab;
+    margin: 5px;
+    width: 100px;
+    text-align: center;
+  }
+
+  .dropzone {
+    border: 2px dashed #4caf50;
+    width: 40%;
+    height: 150px;
+    border-radius: 10px;
+    padding: 10px;
+    text-align: center;
+  }
+
+  .question {
+    margin-top: 15px;
+  }
+
+  button {
+    background: #4caf50;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+
+  button:hover {
+    background: #43a047;
+  }
+
+  .feedback {
+    font-weight: bold;
+    margin-top: 10px;
+  }
+
+  footer {
+    text-align: center;
+    margin: 30px 0;
+    color: #555;
+  }
+</style>
+</head>
+<body>
+
+<!-- Portada animada -->
+<div id="portada">
+  <h1>🌿 ¡Bienvenido a “Descubriendo los Ecosistemas”! 🌎</h1>
+  <p>Un viaje interactivo para conocer cómo la naturaleza trabaja en equipo.</p>
+  <button onclick="empezar()">Empezar</button>
+</div>
+
+<header>🌿 Descubriendo los Ecosistemas</header>
+
+<section>
+  <h2>¿Qué es un ecosistema?</h2>
+  <p>Un <b>ecosistema</b> es un lugar donde los seres vivos (animales, plantas, personas) viven y se relacionan entre sí y con los elementos no vivos (agua, aire, suelo, luz solar). Todos dependen unos de otros.</p>
+  
+  <p><b>Ejemplos:</b> un bosque, un río, un desierto o el mar.</p>
+</section>
+
+<section>
+  <h2>🎬 Video: Aprende sobre los ecosistemas</h2>
+  <video controls>
+    <source src="ecosistema.mp4" type="video/mp4">
+    Tu navegador no soporta la reproducción de video.
+  </video>
+  <p>🎥 Observa el video y responde: ¿Qué pasaría si desaparecieran las abejas del bosque?</p>
+</section>
+
+<section>
+  <h2>🌳 Actividad 1: Clasifica los elementos</h2>
+  <p>Arrastra cada elemento hacia la categoría correcta.</p>
+
+  <div class="drag-area">
+    <div class="item" draggable="true" id="item1">🌻 Planta</div>
+    <div class="item" draggable="true" id="item2">☀️ Sol</div>
+    <div class="item" draggable="true" id="item3">🐠 Pez</div>
+    <div class="item" draggable="true" id="item4">💧 Agua</div>
+  </div>
+
+  <div class="drop-area">
+    <div class="dropzone" id="vivos">
+      <h3>Seres vivos</h3>
+    </div>
+    <div class="dropzone" id="noVivos">
+      <h3>No vivos</h3>
+    </div>
+  </div>
+
+  <p id="dragFeedback" class="feedback"></p>
+</section>
+
+<section>
+  <h2>🧩 Actividad 2: Evalúa tus conocimientos</h2>
+  <div class="question">
+    <p>1️⃣ ¿Qué es un ecosistema?</p>
+    <input type="radio" name="q1" value="0"> Un grupo de animales que viven juntos<br>
+    <input type="radio" name="q1" value="1"> Un lugar donde los seres vivos y no vivos interactúan<br>
+    <input type="radio" name="q1" value="0"> Solo un bosque con plantas
+  </div>
+
+  <div class="question">
+    <p>2️⃣ ¿Cuál de estos es un elemento no vivo?</p>
+    <input type="radio" name="q2" value="0"> Un pez<br>
+    <input type="radio" name="q2" value="0"> Un árbol<br>
+    <input type="radio" name="q2" value="1"> El agua
+  </div>
+
+  <div class="question">
+    <p>3️⃣ ¿Qué pasaría si desaparecen los descomponedores?</p>
+    <input type="radio" name="q3" value="0"> El suelo sería más fértil<br>
+    <input type="radio" name="q3" value="1"> Se acumularía basura y los nutrientes no regresarían<br>
+    <input type="radio" name="q3" value="0"> Las plantas crecerían más rápido
+  </div>
+
+  <button onclick="checkQuiz()">Ver resultados</button>
+  <p id="quizFeedback" class="feedback"></p>
+</section>
+
+<section>
+  <h2>🌎 Cierre reflexivo</h2>
+  <p>Ahora que sabes qué es un ecosistema, piensa: ¿cómo puedes cuidar el ecosistema de tu casa o tu colegio?</p>
+  <p><b>Actividad final:</b> dibuja en tu cuaderno el ecosistema donde vives e incluye los seres vivos y no vivos que lo forman.</p>
+</section>
+
+<footer>
+  🌱 Creado para estudiantes de 4° grado — Recurso educativo interactivo
+</footer>
+
+<script>
+  // Función portada
+  function empezar() {
+    const portada = document.getElementById("portada");
+    portada.style.opacity = "0";
+    setTimeout(() => portada.style.display = "none", 1000);
+  }
+
+  // Drag and Drop logic
+  const items = document.querySelectorAll('.item');
+  const zones = document.querySelectorAll('.dropzone');
+  const feedback = document.getElementById('dragFeedback');
+
+  items.forEach(item => {
+    item.addEventListener('dragstart', e => {
+      e.dataTransfer.setData('text', e.target.id);
+    });
+  });
+
+  zones.forEach(zone => {
+    zone.addEventListener('dragover', e => e.preventDefault());
+    zone.addEventListener('drop', e => {
+      e.preventDefault();
+      const id = e.dataTransfer.getData('text');
+      const dragged = document.getElementById(id);
+      zone.appendChild(dragged);
+      checkDragResult();
+    });
+  });
+
+  function checkDragResult() {
+    const vivos = document.querySelector('#vivos').textContent;
+    const noVivos = document.querySelector('#noVivos').textContent;
+
+    if (vivos.includes('Planta') && vivos.includes('Pez') && noVivos.includes('Sol') && noVivos.includes('Agua')) {
+      feedback.textContent = "✅ ¡Excelente! Clasificaste correctamente los elementos.";
+      feedback.style.color = "green";
+    } else {
+      feedback.textContent = "🔄 Sigue intentando, revisa tus clasificaciones.";
+      feedback.style.color = "red";
+    }
+  }
+
+  // Quiz logic
+  function checkQuiz() {
+    let score = 0;
+    if (document.querySelector('input[name="q1"]:checked')?.value === "1") score++;
+    if (document.querySelector('input[name="q2"]:checked')?.value === "1") score++;
+    if (document.querySelector('input[name="q3"]:checked')?.value === "1") score++;
+
+    const result = document.getElementById('quizFeedback');
+    if (score === 3) {
+      result.textContent = "🌟 ¡Excelente! Eres un verdadero explorador de ecosistemas.";
+      result.style.color = "green";
+    } else if (score === 2) {
+      result.textContent = "👍 Muy bien, solo revisa una respuesta más.";
+      result.style.color = "orange";
+    } else {
+      result.textContent = "🔍 Repasa el video y los conceptos, ¡puedes mejorar!";
+      result.style.color = "red";
+    }
+  }
+</script>
+
+</body>
+</html>
